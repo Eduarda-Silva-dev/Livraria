@@ -30,6 +30,8 @@ namespace Livraria.Controllers
                 return View(livro);
             }
 
+            livro.Isbn = livro.Isbn.Trim();
+
             var livroExistente = await _livroRepositorio.ExisteIsbn(livro.Isbn);
 
             if (livroExistente)
