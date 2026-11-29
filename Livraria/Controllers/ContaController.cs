@@ -28,31 +28,33 @@ namespace Livraria.Controllers
 
         [AllowAnonymous]
         [HttpPost]
-        public async Task<IActionResult> CriarConta(string nome, string email, string senha)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CriarConta(CadastroViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(nome) ||
-                string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(senha))
+            model.Nome = model.Nome.Trim();
+            model.Email = model.Email.Trim();
+
+            if (!ModelState.IsValid)
             {
-                ViewBag.Erro = "Preencha todos os campos.";
-                return View();
+                return View(model);
             }
 
-            var usuarioExistente = await _usuarioRepositorio.BuscarEmail(email);
+            var usuarioExistente = await _usuarioRepositorio.BuscarEmail(model.Email);
 
             if (usuarioExistente != null)
             {
-                ViewBag.Erro = "Este e-mail já está cadastrado.";
-                return View();
+                ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+
+                return View(model);
             }
 
             var novoUsuario = new UsuarioModel
             {
-                Nome = nome,
-                Email = email
+                Nome = model.Nome,
+                Email = model.Email
             };
 
-            var sucesso = await _usuarioRepositorio.Cadastrar(novoUsuario, senha);
+            var sucesso = await _usuarioRepositorio.Cadastrar(novoUsuario, model.Senha);
 
             if (sucesso)
             {
@@ -61,9 +63,9 @@ namespace Livraria.Controllers
                 return RedirectToAction(nameof(Login));
             }
 
-            ViewBag.Erro = "Erro ao cadastrar usuário.";
+            ModelState.AddModelError(string.Empty, "Erro ao cadastrar usuário.");
 
-            return View();
+            return View(model);
         }
 
         [AllowAnonymous]
@@ -75,6 +77,7 @@ namespace Livraria.Controllers
 
         [AllowAnonymous]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid)
@@ -135,6 +138,7 @@ namespace Livraria.Controllers
 
         [Authorize]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(
