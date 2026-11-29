@@ -17,7 +17,7 @@ namespace Livraria.Models
 
         public string? Descricao { get; set; }
 
-        [Range(typeof(decimal), "0.01", "99999999.99",
+        [Range(typeof(decimal), "0,01", "99999999,99",
             ErrorMessage = "Informe um valor maior que zero.")]
         public decimal Valor { get; set; }
     }
