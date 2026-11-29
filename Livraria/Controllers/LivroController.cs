@@ -31,6 +31,7 @@ namespace Livraria.Controllers
             }
 
             livro.Isbn = livro.Isbn.Trim();
+            livro.Nome = livro.Nome.Trim();
 
             var livroExistente = await _livroRepositorio.ExisteIsbn(livro.Isbn);
 
