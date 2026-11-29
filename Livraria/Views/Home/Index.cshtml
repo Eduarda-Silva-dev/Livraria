@@ -1,8 +1,37 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Página Inicial";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4">
+            Bem-vindo(a), @User.Identity?.Name!
+        </h1>
+
+        <p class="lead mt-3">
+            Seja bem-vindo à nossa livraria!
+        </p>
+
+        <p>
+            Aqui você pode cadastrar e gerenciar seus livros.
+        </p>
+
+        <div class="mt-4">
+            <a asp-controller="Livro"
+               asp-action="Cadastrar"
+               class="btn btn-primary btn-lg">
+                Cadastrar Livros
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <form asp-controller="Conta"
+                  asp-action="Logout"
+                  method="post">
+                <button type="submit" class="btn btn-outline-danger">
+                    Sair da Conta
+                </button>
+            </form>
+        </div>
+    </div>
 </div>
